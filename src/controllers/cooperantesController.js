@@ -51,7 +51,7 @@ async function deletaData(req, res) {
   }
 }
 async function create(req, res) {
-  const { names, email_contact, phone_contact, img } = req.body;
+  const { names, email_contact, phone_contact, address, name_representative, img  } = req.body;
 
   try {
      
@@ -59,6 +59,8 @@ async function create(req, res) {
       names,
       email_contact,
       phone_contact,
+      address,
+      name_representative,
       img
     });
     res.status(201).json(newData);

@@ -15,18 +15,18 @@ const CooperanteModel = {
   },
 
   create(data) {
-    const { names, email_contact, phone_contact, img } = data;
+    const { names, email_contact, phone_contact, img, address, name_representative } = data;
     return pool.query(
-      'INSERT INTO cooperantes (names, email_contact, phone_contact, img) VALUES (?, ?, ?, ?)',
-      [names, email_contact, phone_contact, img]
+      'INSERT INTO cooperantes (names, email_contact, phone_contact, img, address, name_representative) VALUES (?, ?, ?, ?, ?, ?)',
+      [names, email_contact, phone_contact, img, address, name_representative]
     );
   },
 
   update(id, data) {
-    const { names, email_contact, phone_contact, img } = data;
+    const { names, email_contact, phone_contact, img, address, name_representative } = data;
     return pool.query(
-      'UPDATE cooperantes SET names = ?, email_contact = ?, phone_contact = ?, img = ? WHERE id = ?',
-      [names, email_contact, phone_contact, img, id]
+      'UPDATE cooperantes SET names = ?, email_contact = ?, phone_contact = ?, img = ?, address = ?, name_representative = ? WHERE id = ?',
+      [names, email_contact, phone_contact, img, address, name_representative, id]
     );
   },
 
