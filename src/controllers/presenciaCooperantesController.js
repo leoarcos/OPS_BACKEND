@@ -72,18 +72,152 @@ async function deletaData(req, res) {
   }
 }
 async function create(req, res) {
-  const { id_cooperante, pais, dpto, mnpo, services, address, phone } = req.body;
+  const { 
+      id_cooperante,
+      projectName,
+      isRunning,
+      countryPresence,
+      
+    // Datos Colombia
+      repColombia,
+      addressColombia,
+      deptColombia,
+      muniColombia,
+      servicesColombia,
+
+      // Población
+      popTypeColombia,           // Institucional o Comunitaria
+      popInstColombia,           // Población institucional
+      popCategoryColombia,       // Migrante, retornado, etc.
+      popCommDetailColombia,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeColombia,          // Directa o Red
+      netTypeColombia,           // Público o Privada
+      netDetailColombia,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateColombia,
+      endDateColombia, 
+
+      // Datos Ecuador
+      repEcuador,
+      addressEcuador,
+      deptEcuador,
+      muniEcuador,
+      servicesEcuador,
+
+      // Población
+      popTypeEcuador,           // Institucional o Comunitaria
+      popInstEcuador,           // Población institucional
+      popCategoryEcuador,       // Migrante, retornado, etc.
+      popCommDetailEcuador,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeEcuador,          // Directa o Red
+      netTypeEcuador,           // Público o Privada
+      netDetailEcuador,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateEcuador,
+      endDateEcuador, 
+
+      // Datos Venezuela
+      repVenezuela,
+      addressVenezuela,
+      deptVenezuela,
+      muniVenezuela,
+      servicesVenezuela,
+
+      // Población
+      popTypeVenezuela,           // Institucional o Comunitaria
+      popInstVenezuela,           // Población institucional
+      popCategoryVenezuela,       // Migrante, retornado, etc.
+      popCommDetailVenezuela,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeVenezuela,          // Directa o Red
+      netTypeVenezuela,           // Público o Privada
+      netDetailVenezuela,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateVenezuela,
+      endDateVenezuela } = req.body;
     console.log(req);
   try {
      
     const newData = await service.create({
+      
       id_cooperante,
-      pais,
-      dpto,
-      mnpo,
-      services,
-      address,
-      phone
+      projectName,
+      isRunning,
+      countryPresence,
+      
+    // Datos Colombia
+      repColombia,
+      addressColombia,
+      deptColombia,
+      muniColombia,
+      servicesColombia,
+
+      // Población
+      popTypeColombia,           // Institucional o Comunitaria
+      popInstColombia,           // Población institucional
+      popCategoryColombia,       // Migrante, retornado, etc.
+      popCommDetailColombia,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeColombia,          // Directa o Red
+      netTypeColombia,           // Público o Privada
+      netDetailColombia,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateColombia,
+      endDateColombia, 
+
+      // Datos Ecuador
+      repEcuador,
+      addressEcuador,
+      deptEcuador,
+      muniEcuador,
+      servicesEcuador,
+
+      // Población
+      popTypeEcuador,           // Institucional o Comunitaria
+      popInstEcuador,           // Población institucional
+      popCategoryEcuador,       // Migrante, retornado, etc.
+      popCommDetailEcuador,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeEcuador,          // Directa o Red
+      netTypeEcuador,           // Público o Privada
+      netDetailEcuador,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateEcuador,
+      endDateEcuador, 
+
+      // Datos Venezuela
+      repVenezuela,
+      addressVenezuela,
+      deptVenezuela,
+      muniVenezuela,
+      servicesVenezuela,
+
+      // Población
+      popTypeVenezuela,           // Institucional o Comunitaria
+      popInstVenezuela,           // Población institucional
+      popCategoryVenezuela,       // Migrante, retornado, etc.
+      popCommDetailVenezuela,     // Gestante, NNA, etc.
+
+      // Ejecución y Red
+      execTypeVenezuela,          // Directa o Red
+      netTypeVenezuela,           // Público o Privada
+      netDetailVenezuela,         // ESES o IPS
+
+      // Fechas y contacto (basado en tu snippet original)
+      startDateVenezuela,
+      endDateVenezuela
     });
     res.status(201).json(newData);
   } catch (err) {
