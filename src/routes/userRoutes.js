@@ -10,6 +10,7 @@ router.put('/edit/:id',authenticateToken,  userController.updateUser);
 router.patch('/baja/:id',authenticateToken,  userController.darBajaUser);
 router.patch('/activar/:id',authenticateToken,  userController.activarUser);
 router.delete('/:id',authenticateToken,  userController.deleteUser);
+router.patch('/password/:id', authenticateToken, userController.cambiarPassword);
 router.post('/login', userController.login); // Ruta para login
 
 module.exports = router;

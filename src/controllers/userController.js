@@ -129,6 +129,23 @@ async function login(req, res) {
   }
 }
 
+async function cambiarPassword(req, res) {
+  const id = req.params.id;
+  const { password } = req.body;
+  if (!password || password.length < 6) {
+    return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' });
+  }
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const success = await userService.updatePassword(id, hashedPassword);
+    if (!success) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json({ message: 'Contraseña actualizada' });
+  } catch (err) {
+    console.error('Error cambiarPassword:', err);
+    res.status(500).json({ error: 'Error al cambiar contraseña' });
+  }
+}
+
 module.exports = {
   listUsers,
   getUser,
@@ -137,5 +154,6 @@ module.exports = {
   darBajaUser,
   activarUser,
   deleteUser,
+  cambiarPassword,
   login
 };

@@ -71,10 +71,56 @@ async function create(req, res) {
 }
 
  
+async function getReports(req, res) {
+  try {
+    const data = await cooperantesService.getReports();
+    res.json(data);
+  } catch (err) {
+    console.error('Error list reports:', err);
+    res.status(500).json({ error: 'Error al obtener reportes' });
+  }
+}
+
+async function createReport(req, res) {
+  try {
+    const result = await cooperantesService.createReport(req.body);
+    res.status(201).json(result);
+  } catch (err) {
+    console.error('Error en registerreport:', err);
+    res.status(500).json({ error: 'Error al registrar reporte', response: err.message });
+  }
+}
+
+async function updateReport(req, res) {
+  try {
+    const success = await cooperantesService.updateReport(req.params.id, req.body);
+    if (!success) return res.status(404).json({ error: 'Reporte no encontrado' });
+    res.json({ message: 'Reporte actualizado' });
+  } catch (err) {
+    console.error('Error updateReport:', err);
+    res.status(500).json({ error: 'Error al actualizar reporte', response: err.message });
+  }
+}
+
+async function deleteReport(req, res) {
+  try {
+    const success = await cooperantesService.deleteReport(req.params.id);
+    if (!success) return res.status(404).json({ error: 'Reporte no encontrado' });
+    res.json({ message: 'Reporte eliminado' });
+  } catch (err) {
+    console.error('Error deleteReport:', err);
+    res.status(500).json({ error: 'Error al eliminar reporte', response: err.message });
+  }
+}
+
 module.exports = {
   getAllData,
   getDataById,
   update,
   deletaData,
-  create, 
+  create,
+  getReports,
+  createReport,
+  updateReport,
+  deleteReport,
 };

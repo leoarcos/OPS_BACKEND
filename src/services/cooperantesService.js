@@ -33,10 +33,34 @@ async function deleteData(id) {
   return result.affectedRows > 0;
 }
 
+async function getReports() {
+  const [rows] = await CooperanteModel.getReports();
+  return rows;
+}
+
+async function createReport(data) {
+  const [result] = await CooperanteModel.createReport(data);
+  return { id: result.insertId };
+}
+
+async function updateReport(id, data) {
+  const [result] = await CooperanteModel.updateReport(id, data);
+  return result.affectedRows > 0;
+}
+
+async function deleteReport(id) {
+  const [result] = await CooperanteModel.deleteReport(id);
+  return result.affectedRows > 0;
+}
+
 module.exports = {
   getAllData,
   getDataById,
   create,
   update,
-  deleteData
+  deleteData,
+  getReports,
+  createReport,
+  updateReport,
+  deleteReport
 };

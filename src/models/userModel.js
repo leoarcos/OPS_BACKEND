@@ -43,6 +43,10 @@ const UserModel = {
 
   delete(id) {
     return pool.query(`DELETE FROM users WHERE id = ?`, [id]);
+  },
+
+  updatePassword(id, hashedPassword) {
+    return pool.query(`UPDATE users SET password = ? WHERE id = ?`, [hashedPassword, id]);
   }
 
 };

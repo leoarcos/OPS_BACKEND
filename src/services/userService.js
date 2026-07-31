@@ -46,6 +46,11 @@ async function deleteUser(id) {
   return result.affectedRows > 0;
 }
 
+async function updatePassword(id, hashedPassword) {
+  const [result] = await UserModel.updatePassword(id, hashedPassword);
+  return result.affectedRows > 0;
+}
+
 module.exports = {
   getAllUsers,
   getUserById,
@@ -54,5 +59,6 @@ module.exports = {
   updateUser,
   darBajaUser,
   activarUser,
-  deleteUser
+  deleteUser,
+  updatePassword
 };
