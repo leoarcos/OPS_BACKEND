@@ -47,3 +47,7 @@ Thumbs.db
 
 # Zips y temporales
 *.zip
+
+# Archivos SIVIGILA cargados por los usuarios (datos, no código)
+/documentos/eventos/*
+!/documentos/eventos/.gitkeep

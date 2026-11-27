@@ -1,4 +1,15 @@
 const cooperantesService = require('../services/cooperantesService');
+const pool = require('../config/db');
+const { reporteEnTerritorio, FUERA } = require('../middleware/territorioMiddleware');
+
+// Verifica que el reporte :id exista y esté en el territorio del usuario
+async function validarReporte(req, res) {
+  if (!req.territorio) return true;
+  const [[r]] = await pool.query('SELECT pais, dpto, mnpo FROM reporte_cooperantes WHERE id = ?', [req.params.id]);
+  if (!r) { res.status(404).json({ error: 'Reporte no encontrado' }); return false; }
+  if (!reporteEnTerritorio(req.territorio, r)) { res.status(403).json(FUERA); return false; }
+  return true;
+}
   
 
 async function getAllData(req, res) {
@@ -74,7 +85,8 @@ async function create(req, res) {
 async function getReports(req, res) {
   try {
     const data = await cooperantesService.getReports();
-    res.json(data);
+    // req.territorio solo existe en la ruta autenticada; la ruta pública devuelve todo
+    res.json(req.territorio ? data.filter(r => reporteEnTerritorio(req.territorio, r)) : data);
   } catch (err) {
     console.error('Error list reports:', err);
     res.status(500).json({ error: 'Error al obtener reportes' });
@@ -83,6 +95,7 @@ async function getReports(req, res) {
 
 async function createReport(req, res) {
   try {
+    if (!reporteEnTerritorio(req.territorio, req.body)) return res.status(403).json(FUERA);
     const result = await cooperantesService.createReport(req.body);
     res.status(201).json(result);
   } catch (err) {
@@ -93,6 +106,8 @@ async function createReport(req, res) {
 
 async function updateReport(req, res) {
   try {
+    if (!(await validarReporte(req, res))) return;
+    if (!reporteEnTerritorio(req.territorio, req.body)) return res.status(403).json(FUERA);
     const success = await cooperantesService.updateReport(req.params.id, req.body);
     if (!success) return res.status(404).json({ error: 'Reporte no encontrado' });
     res.json({ message: 'Reporte actualizado' });
@@ -104,6 +119,7 @@ async function updateReport(req, res) {
 
 async function deleteReport(req, res) {
   try {
+    if (!(await validarReporte(req, res))) return;
     const success = await cooperantesService.deleteReport(req.params.id);
     if (!success) return res.status(404).json({ error: 'Reporte no encontrado' });
     res.json({ message: 'Reporte eliminado' });

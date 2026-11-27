@@ -35,6 +35,7 @@ async function createUser(req, res) {
       num_id,
       rol
     });
+    getIO().emit('userChanged');
     res.status(201).json(newUser);
   } catch (err) {
     console.error('Error en register:', err);

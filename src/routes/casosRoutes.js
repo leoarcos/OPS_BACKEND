@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const authenticateToken = require('../middleware/authMiddleware');
 const Controller = require('../controllers/casosController');
+const { cargarTerritorio } = require('../middleware/territorioMiddleware');
+
+// Todas las rutas exigen sesión y cargan el territorio del usuario
+router.use(authenticateToken, cargarTerritorio);
 
 router.get('/siguiente-id',              authenticateToken, Controller.getSiguienteId);
 router.get('/:id/historial',            authenticateToken, Controller.getHistorial);
