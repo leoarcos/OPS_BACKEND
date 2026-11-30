@@ -48,7 +48,7 @@ async function solicitarRecuperacion(req, res) {
     const enlace = `${base}/restablecer?token=${token}`;
     await enviarCorreo({
       to: user.email,
-      subject: 'Restablecer contraseña - Panel Observatorio IDS',
+      subject: 'Restablecer contraseña - Panel Observatorio de Frontera',
       text: `Hola ${user.names || ''}:\n\nPara restablecer su contraseña abra este enlace (vence en 1 hora):\n${enlace}\n\nSi usted no lo solicitó, ignore este correo.`,
       html: `<p>Hola ${user.names || ''}:</p>
         <p>Para restablecer su contraseña haga clic en el siguiente enlace. Vence en 1 hora.</p>
